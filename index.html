@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0B0B0D" />
+<title>Codewatch · The Third Agent · Dispatch 007 · GemClaw</title>
+<meta name="description" content="Dispatch 007 — Codewatch: an agentic design critic that watches Claude Code builds in real time, feeding Opus 4.7 reviews back through Channels. The builder and the critic, on different beats." />
+<meta name="author" content="Bret Kerr · ACRA Insight" />
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+<link rel="canonical" href="https://dispatch-007.gemclaw.click/" />
+
+<!-- OpenGraph -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="GemClaw · Dispatch" />
+<meta property="og:title" content="Codewatch · The Third Agent · Dispatch 007" />
+<meta property="og:description" content="A standing design critic for every Claude Code session. The builder and the critic, on different beats." />
+<meta property="og:url" content="https://dispatch-007.gemclaw.click/" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:published_time" content="2026-04-22T17:00:00-04:00" />
+<meta property="article:author" content="Bret Kerr" />
+<meta property="article:section" content="Dispatch" />
+<meta property="article:tag" content="Claude Code" />
+<meta property="article:tag" content="Opus 4.7" />
+<meta property="article:tag" content="Channels" />
+<meta property="article:tag" content="Agentic Design" />
+<meta property="article:tag" content="GemClaw" />
+
+<!-- Twitter/X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Codewatch · The Third Agent · Dispatch 007" />
+<meta name="twitter:description" content="A standing design critic for every Claude Code session." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --void: #0B0B0D;
+    --void-lift: #121216;
+    --cream: #F4EFE6;
+    --amber: #E8A33D;
+    --blue: #2B5ADC;
+    --hair: rgba(244, 239, 230, 0.14);
+    --hair-strong: rgba(244, 239, 230, 0.28);
+    --ink-soft-cream: rgba(244, 239, 230, 0.72);
+    --outer: 9vw;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--void);
+    color: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--amber); color: var(--void); }
+
+  .display {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 0.98;
+  }
+
+  .mono {
+    font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+
+  .mono-eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+
+  .amber { color: var(--amber); }
+  .blue  { color: var(--blue); }
+
+  section { padding: 0 var(--outer); }
+
+  /* ── 1. MASTHEAD ───────────────────────────────── */
+  .masthead {
+    min-height: 100vh;
+    padding-top: 7vh;
+    padding-bottom: 6vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .masthead .eyebrow {
+    color: var(--amber);
+  }
+
+  .mast-center { margin-top: 12vh; }
+
+  .headline {
+    font-size: clamp(4rem, 13vw, 11rem);
+    margin-top: 1rem;
+  }
+
+  .secondary {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-style: italic;
+    color: var(--amber);
+    font-size: clamp(1.35rem, 2.4vw, 2.1rem);
+    margin-top: 1.75rem;
+    letter-spacing: -0.005em;
+  }
+
+  .mast-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hair);
+    color: var(--ink-soft-cream);
+  }
+
+  .mast-foot .left { color: var(--cream); }
+
+  /* ── 2. THESIS (cream spread) ─────────────────── */
+  .thesis {
+    background: var(--cream);
+    color: var(--void);
+    padding-top: 9rem;
+    padding-bottom: 9rem;
+  }
+
+  .thesis .thesis-eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: rgba(11, 11, 13, 0.55);
+    margin-bottom: 3.5rem;
+  }
+
+  .thesis-columns {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    column-gap: 4rem;
+    row-gap: 2rem;
+    align-items: start;
+  }
+
+  .thesis-left {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(1.9rem, 3.3vw, 2.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  .thesis-left em { font-style: italic; }
+
+  .thesis-body {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: 19px;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+  }
+
+  .thesis-body p + p { margin-top: 1.25em; }
+
+  .pullquote {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(2rem, 4vw, 3.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 5rem 0 0;
+    padding: 2.25rem 0 0;
+    border-top: 1px solid rgba(11, 11, 13, 0.22);
+    max-width: 42rem;
+  }
+
+  /* ── 3. ARCHITECTURE ──────────────────────────── */
+  .architecture {
+    padding-top: 8rem;
+    padding-bottom: 7rem;
+  }
+
+  .architecture .eyebrow { color: var(--amber); margin-bottom: 2.25rem; display: block; }
+
+  .architecture h2 {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+    letter-spacing: -0.015em;
+    line-height: 1;
+    margin-bottom: 3.5rem;
+  }
+
+  pre.diagram {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink-soft-cream);
+    background: transparent;
+    overflow-x: auto;
+    white-space: pre;
+    padding: 1rem 0 2rem;
+  }
+
+  pre.diagram .node-hot {
+    color: var(--amber);
+  }
+
+  .arch-captions {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.4rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--hair);
+  }
+
+  .arch-captions .cap {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    line-height: 1.55;
+    color: rgba(244, 239, 230, 0.6);
+  }
+
+  .arch-captions .cap strong {
+    display: block;
+    color: var(--cream);
+    font-weight: 500;
+    margin-bottom: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.68rem;
+  }
+
+  /* ── 4. CODE PANEL ────────────────────────────── */
+  .codepanel-section {
+    padding-top: 7rem;
+    padding-bottom: 6rem;
+  }
+
+  .codepanel-section .eyebrow { color: var(--amber); margin-bottom: 2rem; display: block; }
+
+  .codepanel-section h2 {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.015em;
+  }
+
+  .codepanel {
+    position: relative;
+    border: 1px solid var(--hair-strong);
+    padding: 1.5rem;
+    background: var(--void);
+  }
+
+  .codepanel pre {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--cream);
+    overflow-x: auto;
+    white-space: pre;
+    tab-size: 4;
+  }
+
+  .codepanel pre .c-comment { color: rgba(244, 239, 230, 0.45); font-style: italic; }
+  .codepanel pre .c-string  { color: rgba(232, 163, 61, 0.85); }
+
+  .copy-btn {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 500;
+    color: var(--blue);
+    background: var(--void-lift);
+    border: 1px solid var(--hair-strong);
+    padding: 0.5rem 0.85rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 120ms ease, border-color 120ms ease;
+  }
+
+  .copy-btn:hover { border-color: var(--cream); }
+  .copy-btn.copied { color: var(--amber); border-color: var(--amber); }
+
+  /* ── 5. WIRE-UP ──────────────────────────────── */
+  .wireup {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  .wireup .eyebrow { color: var(--amber); margin-bottom: 2rem; display: block; }
+
+  .wireup h2 {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    margin-bottom: 3rem;
+    letter-spacing: -0.015em;
+  }
+
+  .wire-block { margin-bottom: 2.5rem; }
+
+  .wire-label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-soft-cream);
+    margin-bottom: 0.85rem;
+    font-weight: 500;
+  }
+
+  .wire-block .codepanel { padding: 1.1rem 1.4rem; }
+  .wire-block .codepanel pre { font-size: 13.5px; line-height: 1.7; }
+
+  .wire-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem);
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .marginal-note {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-style: italic;
+    color: var(--amber);
+    font-size: 1rem;
+    line-height: 1.45;
+    padding-top: 2.1rem;
+    max-width: 18rem;
+  }
+
+  /* ── 6. ON CLOSING THE LOOP ──────────────────── */
+  .closing {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+
+  .closing .eyebrow { color: var(--amber); margin-bottom: 2rem; display: block; }
+
+  .closing h2 {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    letter-spacing: -0.015em;
+    margin-bottom: 2.75rem;
+    max-width: 36rem;
+  }
+
+  .closing .prose {
+    max-width: 42rem;
+    color: var(--cream);
+  }
+  .closing .prose p + p { margin-top: 1.35em; }
+  .closing .prose .mono {
+    font-size: 0.92em;
+    color: var(--cream);
+    background: rgba(244, 239, 230, 0.06);
+    border: 1px solid var(--hair);
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+
+  .callout {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.82rem;
+    color: var(--amber);
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+    padding: 1.2rem 0;
+    margin: 3.5rem 0 0;
+    max-width: 42rem;
+    font-weight: 500;
+  }
+
+  /* ── 7. COLOPHON ─────────────────────────────── */
+  .colophon {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+    border-top: 1px solid var(--hair);
+  }
+
+  .colophon-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    line-height: 1.6;
+    color: var(--ink-soft-cream);
+  }
+
+  .colophon-grid strong {
+    color: var(--cream);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.55rem;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    opacity: 0.7;
+  }
+
+  .colophon-grid a {
+    color: var(--blue);
+    text-decoration: none;
+    transition: color 120ms ease;
+  }
+  .colophon-grid a:hover { color: var(--amber); }
+
+  .colophon-foot {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hair);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: rgba(244, 239, 230, 0.4);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ── RESPONSIVE ──────────────────────────────── */
+  @media (max-width: 960px) {
+    :root { --outer: 7vw; }
+    .arch-captions { grid-template-columns: repeat(3, 1fr); }
+    .colophon-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 720px) {
+    .thesis-columns { grid-template-columns: 1fr; gap: 2rem; }
+    .thesis-left { font-size: 1.75rem; }
+    .thesis-body { font-size: 17px; }
+    .arch-captions { grid-template-columns: 1fr 1fr; }
+    .wire-row { grid-template-columns: 1fr; gap: 1rem; }
+    .marginal-note { padding-top: 0.5rem; max-width: 100%; }
+    .mast-foot { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    :root { --outer: 6vw; }
+    pre.diagram { font-size: 11px; }
+    .codepanel pre { font-size: 12px; }
+    .arch-captions { grid-template-columns: 1fr; }
+    .colophon-grid { grid-template-columns: 1fr; }
+    .thesis { padding-top: 5rem; padding-bottom: 5rem; }
+    .closing, .architecture, .codepanel-section, .wireup { padding-top: 5rem; padding-bottom: 5rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. MASTHEAD ──────────────────────────────────────────────── -->
+  <section class="masthead">
+    <div>
+      <div class="mono-eyebrow eyebrow">DISPATCH 007 · GEMCLAW · APR 2026</div>
+    </div>
+    <div class="mast-center">
+      <h1 class="headline display">The third agent.</h1>
+      <p class="secondary">A standing design critic for every Code session.</p>
+    </div>
+    <div class="mast-foot mono-eyebrow">
+      <span class="left">CODEWATCH</span>
+      <span>22 APRIL 2026 · FRANKLIN, MA</span>
+    </div>
+  </section>
+
+  <!-- 2. THESIS — cream editorial spread ──────────────────────── -->
+  <section class="thesis">
+    <div class="thesis-eyebrow">§ 01 · THE THESIS</div>
+    <div class="thesis-columns">
+      <div class="thesis-left">
+        The failure mode in AI-assisted design isn't generation. It's <em>drift</em> — mid-build, in the quiet stretch between prompt and preview, where the builder has no reviewer.
+      </div>
+      <div class="thesis-body">
+        <p>Every shipped Claude Code session has exactly two agents in the room by default: the model that writes and the human who accepts. The human reviewer shows up late — after the diff, after the deploy, after the design has calcified around a decision nobody caught.</p>
+
+        <p>Most teams patch this with eyeballs in a review cycle. PR comments, Figma red lines, a design lead sweeping through the staging URL twice a day. It works, sort of, at the cost of latency and fatigue. The reviewer is always one beat behind the writer.</p>
+
+        <p>The pattern documented here closes the loop agentically. A second Claude — Opus 4.7, not the one doing the typing — watches the build. A file-system observer debounces noise. A headless browser screenshots the deploy. The image and the git diff flow to the reviewer. The critique flows back through Channels into the writing session.</p>
+
+        <p>Builder and critic are both LLMs, on different beats, with different training priors surfacing different sensibilities. That is the whole thesis. One writes at the pace of the keystroke. The other reads at the pace of the paint. What emerges is not a dashboard. It is a daemon with an opinion.</p>
+      </div>
+    </div>
+
+    <p class="pullquote">"The builder and the critic, on different beats."</p>
+  </section>
+
+  <!-- 3. ARCHITECTURE — typographic diagram ──────────────────── -->
+  <section class="architecture">
+    <span class="mono-eyebrow eyebrow">§ 02 · ARCHITECTURE</span>
+    <h2>The flow.</h2>
+
+<pre class="diagram">
+   fs-watch  →  debounce  →  playwright  →  <span class="node-hot">[ OPUS 4.7 ]</span>  →  channel  →  code
+      ▲                                                                    │
+      └────────────────────────────────────────────────────────────────────┘
+</pre>
+
+    <div class="arch-captions">
+      <div class="cap"><strong>FS-WATCH</strong>watchdog observes the repo on every save.</div>
+      <div class="cap"><strong>DEBOUNCE</strong>collapse ~5s of rapid edits into one event.</div>
+      <div class="cap"><strong>PLAYWRIGHT</strong>chromium screenshots the deployed URL, 1440×900.</div>
+      <div class="cap"><strong>OPUS 4.7</strong>image + diff + spec → terse design critique.</div>
+      <div class="cap"><strong>CHANNEL</strong>the review streams back into the writer's session.</div>
+      <div class="cap"><strong>CODE</strong>Claude Code reads the critique, applies the fix.</div>
+    </div>
+  </section>
+
+  <!-- 4. THE CODE — single panel ─────────────────────────────── -->
+  <section class="codepanel-section">
+    <span class="mono-eyebrow eyebrow">§ 03 · THE CODE</span>
+    <h2>codewatch.py</h2>
+
+    <div class="codepanel">
+      <button class="copy-btn" data-copy="main-code" type="button">Copy</button>
+      <pre id="main-code">#!/usr/bin/env python3
+"""
+codewatch.py — agentic live monitor for a Claude Code build.
+
+Watches a repo directory and a deployed URL. On file change:
+  1. debounce ~5s (so we don't review every keystroke)
+  2. screenshot the deployed URL (Playwright, 1440x900 desktop viewport)
+  3. collect the git diff since last review
+  4. send screenshot + diff + design spec to Claude Opus 4.7
+  5. emit review to stdout (pipe to a Channel / Slack / tee to log)
+
+Deps:  pip install anthropic watchdog playwright
+       playwright install chromium
+"""
+
+import os, time, subprocess, base64, asyncio
+from pathlib import Path
+from watchdog.observers import Observer
+from watchdog.events import FileSystemEventHandler
+from playwright.async_api import async_playwright
+from anthropic import Anthropic
+
+WATCH_DIR    = os.environ.get("WATCH_DIR", ".")
+DEPLOY_URL   = os.environ.get("DEPLOY_URL", "https://dispatch-007.gemclaw.click/")
+SPEC_FILE    = os.environ.get("SPEC_FILE", "./design_spec.md")
+DEBOUNCE_SEC = 5
+
+client   = Anthropic()
+last_sha = None
+
+
+async def screenshot(url: str) -> bytes:
+    async with async_playwright() as p:
+        browser = await p.chromium.launch()
+        ctx     = await browser.new_context(viewport={"width": 1440, "height": 900})
+        page    = await ctx.new_page()
+        await page.goto(url, wait_until="networkidle")
+        png = await page.screenshot(full_page=True)
+        await browser.close()
+        return png
+
+
+def run_git(args):
+    return subprocess.check_output(["git", *args], text=True, cwd=WATCH_DIR).strip()
+
+
+def git_diff_since(sha):
+    if not sha:
+        return run_git(["log", "-1", "--stat"])
+    return run_git(["log", f"{sha}..HEAD", "--stat"])
+
+
+def review(png, diff, spec):
+    msg = client.messages.create(
+        model="claude-opus-4-7",
+        max_tokens=1500,
+        messages=[{
+            "role": "user",
+            "content": [
+                {"type": "image", "source": {
+                    "type": "base64", "media_type": "image/png",
+                    "data": base64.b64encode(png).decode()
+                }},
+                {"type": "text", "text": f"""You are the design reviewer on an editorial web artifact build.
+SPEC:
+{spec}
+
+GIT DIFF SINCE LAST REVIEW:
+{diff}
+
+DEPLOYED URL: {DEPLOY_URL}
+
+Evaluate the screenshot against the spec. Call out typographic drift, color
+misuse, grid breaks, and any 'generic SaaS' tells. Be terse. If it's
+on-system, say so in one line."""}
+            ]
+        }]
+    )
+    return msg.content[0].text
+
+
+class Debouncer(FileSystemEventHandler):
+    def __init__(self):
+        self.pending = None
+    def on_any_event(self, event):
+        if event.is_directory or "/.git/" in event.src_path:
+            return
+        self.pending = time.time()
+
+
+async def loop():
+    global last_sha
+    spec = Path(SPEC_FILE).read_text() if Path(SPEC_FILE).exists() else ""
+    dbc  = Debouncer()
+    obs  = Observer()
+    obs.schedule(dbc, WATCH_DIR, recursive=True)
+    obs.start()
+    print(f"[codewatch] watching {WATCH_DIR} -> {DEPLOY_URL}", flush=True)
+    try:
+        while True:
+            await asyncio.sleep(1)
+            if dbc.pending and (time.time() - dbc.pending) > DEBOUNCE_SEC:
+                dbc.pending = None
+                sha = run_git(["rev-parse", "HEAD"])
+                if sha == last_sha:
+                    continue
+                print(f"\n[codewatch] change at {sha[:7]}, reviewing...", flush=True)
+                png  = await screenshot(DEPLOY_URL)
+                diff = git_diff_since(last_sha)
+                print("=" * 60, flush=True)
+                print(review(png, diff, spec), flush=True)
+                print("=" * 60 + "\n", flush=True)
+                last_sha = sha
+    finally:
+        obs.stop()
+        obs.join()
+
+
+if __name__ == "__main__":
+    asyncio.run(loop())</pre>
+    </div>
+  </section>
+
+  <!-- 5. WIRE-UP — three commands ────────────────────────────── -->
+  <section class="wireup">
+    <span class="mono-eyebrow eyebrow">§ 04 · WIRE-UP</span>
+    <h2>Three commands.</h2>
+
+    <div class="wire-block">
+      <div class="wire-label">01 / Install</div>
+      <div class="codepanel">
+        <button class="copy-btn" data-copy="cmd-install" type="button">Copy</button>
+        <pre id="cmd-install">pip install anthropic watchdog playwright
+playwright install chromium</pre>
+      </div>
+    </div>
+
+    <div class="wire-block">
+      <div class="wire-label">02 / Configure</div>
+      <div class="codepanel">
+        <button class="copy-btn" data-copy="cmd-configure" type="button">Copy</button>
+        <pre id="cmd-configure">export ANTHROPIC_API_KEY=sk-ant-...
+export DEPLOY_URL=https://dispatch-007.gemclaw.click/
+export SPEC_FILE=./design_spec.md</pre>
+      </div>
+    </div>
+
+    <div class="wire-block">
+      <div class="wire-label">03 / Close the loop</div>
+      <div class="wire-row">
+        <div class="codepanel">
+          <button class="copy-btn" data-copy="cmd-loop" type="button">Copy</button>
+          <pre id="cmd-loop">python codewatch.py | claude --channel review-bot</pre>
+        </div>
+        <aside class="marginal-note">Channels make the pattern agentic. Without them you have observation, not correction.</aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ON CLOSING THE LOOP ─────────────────────────────────── -->
+  <section class="closing">
+    <span class="mono-eyebrow eyebrow">§ 05 · ON CLOSING THE LOOP</span>
+    <h2>From dashboard to daemon.</h2>
+
+    <div class="prose">
+      <p>A Channel, in Claude Code's runtime, is a named pipe for agent-to-agent traffic. The <span class="mono">--channel</span> flag subscribes the current session to messages posted by any connected source. The <span class="mono">claude/channel</span> MCP capability is the author-side analogue — a standing input the writing session is already listening to, between tool calls.</p>
+
+      <p>Without the Channel, codewatch is a Grafana board with prose. Pretty, but passive. The reviewer talks; nobody listens. The designer drifts.</p>
+
+      <p>With the Channel wired, the reviewer's critique lands inside the writer's context window, verbatim, between tool calls. Opus does not edit the code directly. It does something smaller and weirder: it tells the other Claude what it sees, and the other Claude decides whether to act. Peer pressure between transformers. That is what turns observation into correction, dashboard into daemon.</p>
+    </div>
+
+    <div class="callout">— The critic earns its keep when the builder listens.</div>
+  </section>
+
+  <!-- 7. COLOPHON ────────────────────────────────────────────── -->
+  <section class="colophon">
+    <div class="colophon-grid">
+      <div><strong>Filed</strong>22 April 2026<br />17:00 EDT</div>
+      <div><strong>Source</strong>Bret Kerr<br />ACRA Insight · Franklin, MA</div>
+      <div><strong>Method</strong>GemClaw dispatch scaffold<br />Six files · One subdomain</div>
+      <div><strong>Fork</strong><a href="#" rel="noopener">Fork on GitHub ↗</a></div>
+    </div>
+    <div class="colophon-foot">
+      <span>DISPATCH 007 · CODEWATCH</span>
+      <span>GEMCLAW.CLICK · © MMXXVI</span>
+    </div>
+  </section>
+
+<script>
+(function(){
+  // ── Minimal Python syntax tint. Two classes only: comments and strings.
+  //    Everything else stays the default cream. No Prism. No Shiki.
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function tintPython(src){
+    const escaped = escapeHtml(src);
+    // Order: triple-quoted first (non-greedy), then single/double quoted strings, then #comments.
+    const pattern = /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[^\n]*)/g;
+    return escaped.replace(pattern, (m) => {
+      if (m.charAt(0) === '#') return '<span class="c-comment">' + m + '</span>';
+      return '<span class="c-string">' + m + '</span>';
+    });
+  }
+  const main = document.getElementById('main-code');
+  if (main) {
+    const raw = main.textContent;
+    main.innerHTML = tintPython(raw);
+    // Preserve the un-tinted text for copy.
+    main.dataset.source = raw;
+  }
+
+  // ── Copy buttons. navigator.clipboard, amber "Copied" flash for 1.2s.
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const targetId = btn.dataset.copy;
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const text = el.dataset.source || el.textContent;
+      const original = btn.textContent;
+      navigator.clipboard.writeText(text).then(function(){
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(function(){
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1200);
+      }).catch(function(){
+        btn.textContent = 'Error';
+        setTimeout(function(){ btn.textContent = original; }, 1200);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

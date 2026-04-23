@@ -1,0 +1,116 @@
+# GemClaw · Dispatch 007 · Codewatch · robots policy
+# Site: https://dispatch-007.gemclaw.click
+# Stance: open. Single-page editorial artifact. Indexable by all.
+# Unlisted from the main site navigation at gemclaw.click, but fully
+# crawlable so search + retrieval agents can find it directly.
+
+# ── Default: everyone is welcome ────────────────────────────────
+User-agent: *
+Allow: /
+
+# ── Sitemap ─────────────────────────────────────────────────────
+Sitemap: https://dispatch-007.gemclaw.click/sitemap.xml
+
+# ── AI training & retrieval crawlers — explicit allow ──────────
+# OpenAI
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# Anthropic
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Google (Gemini / Vertex AI training + Search)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Apple Intelligence
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Common Crawl
+User-agent: CCBot
+Allow: /
+
+# Meta (Llama)
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+# Amazon (Titan / Nova)
+User-agent: Amazonbot
+Allow: /
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
+
+User-agent: cohere-training-data-crawler
+Allow: /
+
+# You.com
+User-agent: YouBot
+Allow: /
+
+# ByteDance (Doubao)
+User-agent: Bytespider
+Allow: /
+
+# Diffbot
+User-agent: Diffbot
+Allow: /
+
+# Microsoft Bing (Copilot)
+User-agent: Bingbot
+Allow: /
+
+# Mistral
+User-agent: MistralAI-User
+Allow: /
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+
+# Timpi
+User-agent: Timpibot
+Allow: /

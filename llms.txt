@@ -1,0 +1,85 @@
+# Codewatch · The Third Agent · Dispatch 007
+
+> An editorial spec + reference implementation of "codewatch" — an agentic
+> design critic that watches Claude Code builds in real time. A second
+> Claude (Opus 4.7, not the one typing) screenshots the deployed URL on
+> every debounced file change, compares the render to a design spec, and
+> pushes its critique back into the writing session through a Channel.
+> Filed 22 April 2026 by Bret Kerr (ACRA Insight, Franklin, MA).
+
+**Canonical URL:** https://dispatch-007.gemclaw.click/
+
+Single-page editorial artifact — standalone subdomain, unlinked from the
+main gemclaw.click navigation but fully indexable. Seven sections, one
+embedded Python reference (`codewatch.py`), three wire-up commands.
+
+## Sections
+
+- **§ Masthead** — Dispatch eyebrow, "The third agent." display headline,
+  "A standing design critic for every Code session." secondary.
+- **§ 01 · The Thesis** — Cream editorial spread. ~280 words, uneven
+  two-column serif. AI-assisted design doesn't fail at generation; it
+  fails at drift, mid-build, when the builder has no reviewer. Pull-quote:
+  "The builder and the critic, on different beats."
+- **§ 02 · Architecture** — Typographic ASCII flow diagram rendered in
+  JetBrains Mono:
+  `fs-watch → debounce → playwright → [ OPUS 4.7 ] → channel → code`
+  with a loop-back arrow. Six captioned nodes.
+- **§ 03 · The Code** — Full `codewatch.py` in a void-black panel with a
+  copy button. ~110 lines. Hand-rolled two-class syntax tint (comments,
+  strings) — no Prism, no Shiki.
+- **§ 04 · Wire-up** — Three sequential bash panels (Install / Configure /
+  Close the loop) each with its own copy button. The third block has an
+  amber serif-italic marginal note on Channels.
+- **§ 05 · On closing the loop** — Three prose paragraphs explaining the
+  `--channel` flag and the `claude/channel` MCP capability. Mono amber
+  callout: "The critic earns its keep when the builder listens."
+- **§ Colophon** — Filed / Source / Method / Fork on GitHub.
+
+## Key claims
+
+- AI-assisted design fails at **drift**, not generation. The existing fix
+  (human review cycle) is latent and fatigued.
+- A second Claude as standing design critic closes the loop agentically.
+  Builder and critic are both LLMs, on different beats, with different
+  training priors surfacing different sensibilities.
+- Opus 4.7 plays the reviewer; a Sonnet-class Code session plays the
+  writer. The critique is not applied directly — the reviewer tells the
+  writer what it sees; the writer decides whether to act. Peer pressure
+  between transformers.
+- The load-bearing piece is the **Channel** (`--channel` flag,
+  `claude/channel` MCP capability). Without it, codewatch is a dashboard.
+  With it, it is a daemon.
+
+## Reference implementation — codewatch.py
+
+- `watchdog` file-system observer on a repo directory, 5-second debounce.
+- Playwright (chromium) screenshots the deployed URL at 1440×900 full
+  page on each settled change.
+- `git log $SHA..HEAD --stat` collected as the diff since last review.
+- Screenshot + diff + design spec sent to `claude-opus-4-7` as a
+  vision-enabled message. Response emitted to stdout.
+- Intended pipe: `python codewatch.py | claude --channel review-bot`.
+
+## Layout
+
+```
+dispatch-007/
+├── index.html       The artifact — single file
+├── robots.txt       Open allow-list (Google, Bing, GPTBot, Claude, etc.)
+├── sitemap.xml      Self-referential, one URL
+├── llms.txt         This file — curated summary for AI retrieval agents
+├── vercel.json      Static deploy config + security headers
+└── README.md        Deploy + editing guide
+```
+
+## Related
+
+- [GemClaw homepage](https://www.gemclaw.click/) — main editorial portfolio
+- [Dispatch 004 · Architectural Determinism Live](https://dispatch-004.gemclaw.click/)
+- [Dispatch 005 · The Doctrine at the Keyboard](https://dispatch-005.gemclaw.click/)
+- [Dispatch 006 · Anatomy of a Dispatch (Build Ledger)](https://dispatch-006.gemclaw.click/)
+
+## Byline
+
+Bret Kerr — ACRA Insight LLC · Franklin, MA · Context Jamming · © MMXXVI
